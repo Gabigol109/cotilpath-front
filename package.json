@@ -1,0 +1,20 @@
+{
+  "name": "cotilpath-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end público do CotilPath: site estático (HTML, CSS e JavaScript) que consome a API privada.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./dist/css/tailwind.css --minify",
+    "dev": "node scripts/build.mjs --serve",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/frontend.test.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
