@@ -368,6 +368,18 @@ test('app.js implementa tela cheia, aviso de ano e configurações', () => {
   }
 });
 
+test('home nao tem secao de planos pagos', () => {
+  const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');
+  for (const antigo of ['x-planos', 'Começar no Pro', 'R$ 29', 'Mais escolhido', 'Valores de exemplo']) {
+    assert.equal(app.includes(antigo), false, 'resíduo de planos em app.js: ' + antigo);
+  }
+  assert.equal(css.includes('.plans'), false);
+  assert.equal(css.includes('.plan{'), false);
+  assert.equal(css.includes('.price'), false);
+  assert.match(app, /O CotilPath é gratuito\?/);
+});
+
 /* ------------------------------------------------------------------ *
  * Build (quando dist/ existir)
  * ------------------------------------------------------------------ */

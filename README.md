@@ -190,7 +190,7 @@ build, executa os testes e publica `dist/`.
 ## 9. Limitações conhecidas (preservadas de propósito)
 
 - Datas de prova em `EXAMS` são **exemplos**; ajuste antes de divulgar.
-- Estatísticas, depoimentos e preços da home são ilustrativos.
+- Estatísticas e depoimentos da home são ilustrativos.
 - O blog e o dashboard de simulação existem no código, mas dependem de
   `S.sim`, que a interface atual não ativa (comportamento original mantido).
 - Metas, simulados, raio-X, redação e leituras seguem marcados como “Em breve”.

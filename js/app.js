@@ -205,20 +205,11 @@ function home() {
       <p class="fine">Depoimentos de exemplo, usados apenas na apresentação do projeto.</p>
     </section>
 
-    <section class="sec wrap" id="x-planos">
-      <p class="kicker">Planos</p>
-      <h2 class="sec-title">Comece de graça, evolua quando quiser</h2>
-      <div class="plans">
-        ${[['Gratuito', 'R$ 0', ['Plano do dia', 'Banco de questões', 'Modo foco e anotações'], 0], ['Pro', 'R$ 29', ['Tudo do Gratuito', 'Simulados ilimitados', 'Correção de redação', 'Raio-X completo'], 1], ['Turma', 'Sob consulta', ['Tudo do Pro', 'Painel para professores', 'Relatórios por aluno'], 0]].map((p) => `<article class="card plan ${p[3] ? 'hot' : ''}">${p[3] ? '<span class="tag">Mais escolhido</span>' : ''}<h3>${p[0]}</h3><p class="price">${p[1]}${p[1] === 'R$ 29' ? '<small>/mês</small>' : ''}</p><ul>${p[2].map((i) => `<li>${i}</li>`).join('')}</ul><button data-act="go" data-v="${go}" class="btn ${p[3] ? 'btn-p' : 'btn-g'}">${p[3] ? 'Começar no Pro' : 'Começar agora'}</button></article>`).join('')}
-      </div>
-      <p class="fine">Valores de exemplo (simulação).</p>
-    </section>
-
     <section class="sec wrap" id="x-faq">
       <p class="kicker">Perguntas frequentes</p>
       <h2 class="sec-title">Antes de começar</h2>
       <div class="faq">
-        ${[['Preciso pagar para começar?', 'Não. O plano gratuito inclui o plano do dia, o banco de questões e o modo foco.'], ['Para quais vestibulares serve?', 'ENEM, FUVEST, UNICAMP e UNESP. Você escolhe a prova e o curso ao criar a conta.'], ['Como o plano do dia é montado?', 'Pelo seu diagnóstico e pelos temas que mais caem. A cada simulado a rota se ajusta.'], ['Funciona no celular?', 'Sim. A plataforma se adapta a qualquer tela e tem tema claro e escuro.']].map((f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+        ${[['O CotilPath é gratuito?', 'Sim. O plano do dia, o banco de questões, as provas e as configurações são gratuitos para o aluno.'], ['Para quais vestibulares serve?', 'ENEM, FUVEST, UNICAMP e UNESP. Você escolhe a prova e o curso ao criar a conta.'], ['Como o plano do dia é montado?', 'Pelo seu diagnóstico e pelos temas que mais caem. A cada simulado a rota se ajusta.'], ['Funciona no celular?', 'Sim. A plataforma se adapta a qualquer tela e tem tema claro e escuro.']].map((f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
       </div>
     </section>
 
