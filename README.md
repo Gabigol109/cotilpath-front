@@ -55,7 +55,7 @@ compilar o Tailwind, testar e publicar.
 ```bash
 npm install
 cp .env.example .env     # Windows: copy .env.example .env
-# edite .env e defina PUBLIC_API_URL (ex.: http://localhost:3000)
+# o exemplo já aponta para a API publicada; para API local use http://localhost:3000
 npm run dev
 ```
 
@@ -63,8 +63,10 @@ npm run dev
 `http://localhost:4173`. Abra essa URL — não abra `index.html` direto, porque
 `dist/config.js` e `dist/css/tailwind.css` são gerados no build.
 
-Sem `PUBLIC_API_URL`, o site abre normalmente, mas login e cadastro exibem:
-“O servidor de contas ainda não foi configurado…”. Isso é intencional.
+O build lê o `.env` automaticamente. Sem `PUBLIC_API_URL`, o site abre
+normalmente, mas login e cadastro exibem:
+“O servidor de contas ainda não foi configurado…”. Isso é intencional. Se essa
+mensagem aparecer, confira se o `.env` existe e rode `npm run build` de novo.
 
 ### Scripts
 
