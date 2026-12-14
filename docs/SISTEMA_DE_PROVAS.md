@@ -42,8 +42,8 @@ Também há o botão "Baixar modelo JSON" dentro do sistema.
 `cotilpath.provas.cfg` (preferências), `cotilpath.provas.custom` (questões adicionadas) e `cotilpath.provas.hist` (últimos 30 resultados, com acerto e tempo por questão, base para o item 2).
 
 ## Observações
-- O banco do front tem 90 questões: 14 embutidas em `app.js` e 76 autorais em
-  `js/questions.js` (16 do 1º ano, 30 do 2º e 30 do 3º), separadas por matéria.
+- O banco do front tem 90 questões, todas de Matemática: 14 embutidas em `app.js` e
+  76 autorais em `js/questions.js` (16 do 1º ano, 30 do 2º e 30 do 3º).
 - O cronômetro pausa quando a aba fica oculta, quando o aluno sai da seção e durante as janelas de confirmação.
 - Atalhos: teclas A a E escolhem; Enter confirma/avança (modo "cada questão"); setas mudam de questão (modo "no fim").
 - A prova abre em tela cheia. Sair com `Esc` mostra um aviso e pausa o cronômetro

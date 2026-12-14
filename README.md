@@ -18,7 +18,7 @@ repositório **não contém e não pode conter segredos**.
 | `index.html` | Estrutura da aplicação (apenas marcação e referências) |
 | `css/app.css` | Tema institucional formal (fonte da verdade visual) |
 | `js/app.js` | Lógica da interface (telas, provas, blog, tema etc.) |
-| `js/questions.js` | Banco de 76 questões autorais separadas por ano e matéria |
+| `js/questions.js` | Banco de 76 questões autorais de Matemática separadas por ano |
 | `js/api-client.js` | Camada HTTP central: URL base, timeout, erros, token, 401 |
 | `config.js` | **Não existe na fonte**: é gerado no build em `dist/config.js` |
 | `scripts/build.mjs` | Build para `dist/` + CSP + Tailwind |

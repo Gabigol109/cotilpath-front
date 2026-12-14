@@ -327,7 +327,7 @@ test('cada questão é válida e completa', () => {
     assert.ok(q.explicacao.trim().length >= 20, 'explicação curta em ' + q.id);
     assert.equal(typeof q.imagem, 'string');
   }
-  assert.ok(new Set(questions.map((q) => q.materia)).size >= 6, 'esperava variedade de matérias');
+  assert.deepEqual([...new Set(questions.map((q) => q.materia))], ['Matemática'], 'banco deve ser só de Matemática');
 });
 
 test('CSS usa o tema formal e só anima a entrada do C', () => {

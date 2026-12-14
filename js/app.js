@@ -31,7 +31,7 @@ const S = {
 
 const FEATS = [
   { n: 'Plano diário', s: 'Uma rotina possível de cumprir.', d: 'Poucas tarefas por dia, escolhidas para manter a constância sem sobrecarregar. O que você domina sai do plano; o que ainda pesa volta.' },
-  { n: 'Banco de questões', s: '90 questões autorais por matéria e ano.', d: 'Questões de vestibular organizadas por matéria e pelo ano em que o conteúdo costuma ser estudado, com explicação da resposta.' },
+  { n: 'Banco de questões', s: '90 questões autorais de Matemática por ano.', d: 'Questões de vestibular organizadas pelo ano em que o conteúdo costuma ser estudado, com explicação da resposta.' },
   { n: 'Sistema de provas', s: 'Treino cronometrado e transparente.', d: 'Monte listas ou provas, escolha quando ver o resultado e acompanhe o tempo por questão. Ao final, revise cada erro com calma.' },
   { n: 'Configurações do aluno', s: 'Seus dados no lugar certo.', d: 'Informe o ano do ensino médio, o vestibular e o curso desejado. O sistema avisa quando uma questão for de um ano à frente do seu.' }
 ];
@@ -118,7 +118,7 @@ function home() {
         <div class="hero-copy">
           <p class="eyebrow">${cd()}</p>
           <h1>Estude o que cai.<br>Com um método claro.</h1>
-          <p class="lead">O CotilPath organiza o estudo para o vestibular em um plano diário possível de cumprir, com banco de questões por matéria e ano, provas cronometradas e acompanhamento de desempenho.</p>
+          <p class="lead">O CotilPath organiza o estudo para o vestibular em um plano diário possível de cumprir, com banco de questões de Matemática por ano, provas cronometradas e acompanhamento de desempenho.</p>
           <div class="hero-actions">
             <button data-act="go" data-v="${go}" class="btn btn-p btn-lg">Começar agora</button>
             <button data-act="go" data-v="vest" class="btn btn-g btn-lg">Ver vestibulares</button>
@@ -129,7 +129,7 @@ function home() {
           <h2>O que você encontra</h2>
           <ul class="check-list">
             <li>Plano diário com poucas tarefas</li>
-            <li>90 questões autorais por matéria e ano</li>
+            <li>90 questões autorais de Matemática por ano</li>
             <li>Provas em tela cheia, com cronômetro</li>
             <li>Histórico de resultados no aparelho</li>
             <li>Aviso quando a questão é de um ano à frente</li>
@@ -834,7 +834,7 @@ function radar(L) {
      </div>
      <div class="card panel-pad">
       <h3>Banco de questões</h3>
-      <p class="muted">${BUILTIN.length} questões de exemplo de Matemática, ${EXTRA.length} questões autorais de vestibular${P.custom.length ? ` e ${P.custom.length} adicionada${P.custom.length > 1 ? 's' : ''} por você` : ''}. Adicione as suas ou importe um arquivo JSON.</p>
+      <p class="muted">${BUILTIN.length} questões de exemplo de Matemática, ${EXTRA.length} questões autorais de Matemática${P.custom.length ? ` e ${P.custom.length} adicionada${P.custom.length > 1 ? 's' : ''} por você` : ''}. Adicione as suas ou importe um arquivo JSON.</p>
       <div class="flex flex-wrap gap-2 mt-4">
        <button type="button" class="btn btn-g" data-pv="add-toggle" aria-expanded="${P.open}">${P.open ? 'Fechar formulário' : 'Adicionar questão'}</button>
        <button type="button" class="btn btn-g" data-pv="import">Importar JSON</button>
