@@ -16,8 +16,9 @@ repositório **não contém e não pode conter segredos**.
 | Item | Descrição |
 |---|---|
 | `index.html` | Estrutura da aplicação (apenas marcação e referências) |
-| `css/app.css` | Todo o CSS original da aplicação |
-| `js/app.js` | Toda a lógica original da interface (telas, provas, blog, tema etc.) |
+| `css/app.css` | Tema institucional formal (fonte da verdade visual) |
+| `js/app.js` | Lógica da interface (telas, provas, blog, tema etc.) |
+| `js/questions.js` | Banco de 76 questões autorais separadas por ano e matéria |
 | `js/api-client.js` | Camada HTTP central: URL base, timeout, erros, token, 401 |
 | `config.js` | **Não existe na fonte**: é gerado no build em `dist/config.js` |
 | `scripts/build.mjs` | Build para `dist/` + CSP + Tailwind |
@@ -28,12 +29,14 @@ repositório **não contém e não pode conter segredos**.
 | `docs/SISTEMA_DE_PROVAS.md` | Documentação original do Sistema de Provas |
 | `.github/workflows/deploy-pages.yml` | CI + publicação no GitHub Pages |
 
-### Telas e recursos preservados
+### Telas e recursos
 
-Home/marketing, login, cadastro, dashboard, plano do dia, Sistema de Provas
-(14 questões embutidas, importação/exportação JSON, cronômetros, histórico,
-revisão), vestibulares, blog (conteúdo fictício), anotações rápidas, modo
-foco/Pomodoro, tema claro/escuro, drawer, mascote, confete e animações.
+Home/marketing, login, cadastro (com ano do ensino médio), dashboard, plano do
+dia, Sistema de Provas (90 questões no total: 14 embutidas + 76 autorais,
+importação/exportação JSON, cronômetros, histórico, revisão, tela cheia e aviso
+quando a questão é de um ano superior), aba Configurações do aluno, vestibulares,
+blog (conteúdo fictício), anotações rápidas, modo foco/Pomodoro, tema
+claro/escuro e drawer. A única animação de entrada é o traço do “C”.
 
 ---
 
@@ -112,6 +115,7 @@ Endpoints usados (todos no back-end privado):
 | `POST` | `/api/auth/register` | Cadastro |
 | `POST` | `/api/auth/login` | Login |
 | `GET` | `/api/auth/me` | Restaurar sessão |
+| `PATCH` | `/api/auth/me` | Salvar nome, vestibular, curso e ano em Configurações |
 
 O logout é local: o token é removido do navegador. Como JWT é *stateless*, o
 token antigo continua válido até expirar (7 dias) — limitação documentada.
@@ -122,9 +126,10 @@ documentada nos guias. Nenhuma credencial de banco passa pelo navegador.
 
 ### Dados que continuam no navegador
 
-Questões próprias, histórico de provas, respostas, anotações e preferências
-ficam no `localStorage` (por usuário, com chaves `cotilpath.provas.u<id>.*` e
-`cotilpath:notas.u<id>`). A anotação antiga `cotilpath:notas` é migrada
+Questões próprias, histórico de provas, respostas, anotações, preferências e
+o ano usado para os avisos ficam no `localStorage` (por usuário, com chaves
+`cotilpath.provas.u<id>.*` e `cotilpath:notas.u<id>`). O ano também é gravado no
+MySQL pelo `PATCH /api/auth/me`. A anotação antiga `cotilpath:notas` é migrada
 automaticamente para o usuário logado na primeira leitura.
 
 ---
@@ -203,4 +208,5 @@ npm test
 
 Cobrem: ausência de script/CSS inline, referências do build, ausência de
 padrões de segredo, normalização de URL, envio de token, tratamento de 401,
-timeout, falha de rede, JSON inválido e a CSP gerada.
+timeout, falha de rede, JSON inválido, a CSP gerada, a estrutura das 76
+questões (16/30/30 por ano), o tema formal sem gradientes e o `PATCH` de perfil.

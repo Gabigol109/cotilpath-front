@@ -182,7 +182,10 @@
     login: function (payload) {
       return request(ENDPOINTS.login, { method: 'POST', body: payload, auth: false, notifySessionExpired: false });
     },
-    me: function () { return request(ENDPOINTS.me); }
+    me: function () { return request(ENDPOINTS.me); },
+    updateProfile: function (payload) {
+      return request(ENDPOINTS.me, { method: 'PATCH', body: payload });
+    }
   };
 
   global.CotilPathApi = api;

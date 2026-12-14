@@ -70,10 +70,20 @@ test('index.html não tem script inline nem CSS inline', () => {
 
 test('index.html referencia os arquivos do build', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  for (const ref of ['css/app.css', 'css/tailwind.css', 'js/api-client.js', 'js/app.js', 'config.js']) {
+  for (const ref of ['css/app.css', 'css/tailwind.css', 'js/api-client.js', 'js/questions.js', 'js/app.js', 'config.js']) {
     assert.ok(html.includes(ref), 'faltou referência a ' + ref);
   }
+  assert.ok(html.indexOf('js/questions.js') < html.indexOf('js/app.js'), 'questions.js deve vir antes de app.js');
   assert.ok(!html.includes('cdn.tailwindcss.com'), 'o CDN do Tailwind não deve ser usado');
+});
+
+test('index.html usa a tipografia institucional e metadados formais', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /family=Montserrat/, 'Montserrat deve ser a fonte do site');
+  assert.equal(/Bricolage|Fredoka|Space Grotesk|DM Sans/.test(html), false, 'fontes antigas não devem voltar');
+  assert.match(html, /<html lang="pt-BR">/);
+  assert.match(html, /<meta name="theme-color" content="#960000">/);
+  assert.match(html, /<meta name="description"/);
 });
 
 test('front-end público não contém segredos nem acesso direto ao banco', () => {
@@ -81,6 +91,7 @@ test('front-end público não contém segredos nem acesso direto ao banco', () =
     'index.html',
     'js/app.js',
     'js/api-client.js',
+    'js/questions.js',
     'css/app.css',
     'scripts/build.mjs',
     'scripts/serve.mjs'
@@ -241,6 +252,120 @@ test('getToken/setToken/clearToken controlam a chave pública', () => {
   assert.equal(api.getToken(), 'abc');
   api.clearToken();
   assert.equal(api.getToken(), '');
+});
+
+test('updateProfile envia PATCH em /api/auth/me com o token', async () => {
+  let seen;
+  const { api } = loadClient({
+    token: 'token-perfil',
+    fetchImpl: async (url, init) => {
+      seen = { url, init };
+      return response(200, { usuario: { id: 1, ano: 2 } });
+    }
+  });
+  const out = await api.updateProfile({ nome: 'Ana', vestibular: 'ENEM', curso: 'Direito', ano: 2 });
+  assert.equal(out.usuario.ano, 2);
+  assert.equal(seen.url, 'https://api.example.com/api/auth/me');
+  assert.equal(seen.init.method, 'PATCH');
+  assert.equal(seen.init.headers.Authorization, 'Bearer token-perfil');
+  assert.equal(seen.init.body, JSON.stringify({ nome: 'Ana', vestibular: 'ENEM', curso: 'Direito', ano: 2 }));
+});
+
+/* ------------------------------------------------------------------ *
+ * Banco de questões e identidade visual
+ * ------------------------------------------------------------------ */
+
+function loadQuestions() {
+  const sandbox = {};
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  const source = fs.readFileSync(path.join(root, 'js', 'questions.js'), 'utf8');
+  vm.runInContext(source, sandbox, { filename: 'questions.js' });
+  return sandbox.COTILPATH_QUESTIONS;
+}
+
+test('banco tem 76 questões separadas por ano', () => {
+  const questions = loadQuestions();
+  assert.ok(Array.isArray(questions), 'COTILPATH_QUESTIONS deve ser uma lista');
+  assert.equal(questions.length, 76);
+  const byYear = { 1: 0, 2: 0, 3: 0 };
+  for (const q of questions) byYear[q.ano] += 1;
+  assert.deepEqual(byYear, { 1: 16, 2: 30, 3: 30 });
+});
+
+test('cada questão é válida e completa', () => {
+  const questions = loadQuestions();
+  const ids = new Set();
+  const enunciados = new Set();
+  for (const q of questions) {
+    assert.match(q.id, /^v\d{2}$/, 'id fora do padrão: ' + q.id);
+    assert.equal(ids.has(q.id), false, 'id repetido: ' + q.id);
+    ids.add(q.id);
+
+    assert.equal(typeof q.materia, 'string');
+    assert.ok(q.materia.trim().length >= 3, 'matéria vazia em ' + q.id);
+    assert.equal(typeof q.assunto, 'string');
+    assert.ok(q.assunto.trim().length >= 2, 'assunto vazio em ' + q.id);
+
+    assert.equal(typeof q.enunciado, 'string');
+    assert.ok(q.enunciado.trim().length >= 20, 'enunciado curto em ' + q.id);
+    const key = q.enunciado.trim().toLowerCase();
+    assert.equal(enunciados.has(key), false, 'enunciado repetido em ' + q.id);
+    enunciados.add(key);
+
+    assert.ok(Array.isArray(q.alternativas));
+    assert.ok(q.alternativas.length >= 4 && q.alternativas.length <= 5, 'alternativas em ' + q.id);
+    for (const alt of q.alternativas) {
+      assert.equal(typeof alt, 'string');
+      assert.ok(alt.trim().length > 0, 'alternativa vazia em ' + q.id);
+    }
+
+    assert.equal(Number.isInteger(q.correta), true, 'correta não inteira em ' + q.id);
+    assert.ok(q.correta >= 0 && q.correta < q.alternativas.length, 'correta fora do intervalo em ' + q.id);
+
+    assert.equal(typeof q.explicacao, 'string');
+    assert.ok(q.explicacao.trim().length >= 20, 'explicação curta em ' + q.id);
+    assert.equal(typeof q.imagem, 'string');
+  }
+  assert.ok(new Set(questions.map((q) => q.materia)).size >= 6, 'esperava variedade de matérias');
+});
+
+test('CSS usa o tema formal e só anima a entrada do C', () => {
+  const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');
+  assert.match(css, /--primary:#960000/);
+  assert.match(css, /--primary-dark:#6b0f1f/);
+  assert.match(css, /--accent:#7ec8e3/);
+  assert.match(css, /Montserrat/);
+
+  assert.equal(/gradient\(/.test(css), false, 'sem gradientes');
+  const keyframes = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
+  assert.deepEqual(keyframes, ['cDraw'], 'só a animação do C deve existir');
+  assert.match(css, /\.c-path\{[^}]*animation:cDraw/);
+
+  for (const antigo of ['#grad-bar', '#toys', '#x-mascot', '.puff', '.feat-box', '.bl-blob', 'toyFloat']) {
+    assert.equal(css.includes(antigo), false, 'resíduo visual antigo: ' + antigo);
+  }
+  assert.equal(/transform:scale/.test(css), false, 'sem hovers com escala');
+});
+
+test('app.js implementa tela cheia, aviso de ano e configurações', () => {
+  const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+  assert.match(app, /requestFullscreen/);
+  assert.match(app, /exitFullscreen/);
+  assert.match(app, /fullscreenchange/);
+  assert.match(app, /pv-fsov/);
+  assert.match(app, /role="alertdialog"/);
+  assert.match(app, /window\.pvSetAno/);
+
+  assert.match(app, /q\.ano > studentYear/);
+  assert.match(app, /pv-note/);
+  assert.match(app, /data-form="profile"/);
+  assert.match(app, /CP\.updateProfile/);
+  assert.match(app, /NAV\.concat\(\[\['config'/);
+
+  for (const antigo of ['Fredoka', 'Bricolage', 'x-mascot', 'grad-bar', 'toys-on', 'confete']) {
+    assert.equal(app.includes(antigo), false, 'resíduo antigo em app.js: ' + antigo);
+  }
 });
 
 /* ------------------------------------------------------------------ *
