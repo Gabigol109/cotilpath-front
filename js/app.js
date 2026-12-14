@@ -378,7 +378,7 @@ function cIntro() {
   const el = document.createElement('div');
   el.id = 'c-intro';
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<svg viewBox="0 0 100 100"><path class="c-path" d="M78 30 A32 32 0 1 0 78 70"/></svg>';
+  el.innerHTML = '<svg class="c-logo" viewBox="0 0 100 100" aria-hidden="true"><circle class="c-logo-ring" cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="18" stroke-dasharray="24.221 6.466 24.221 6.466 24.221 6.466 24.221 6.466 24.221 6.466 24.221 67.387" transform="rotate(49.5 50 50)"/><circle class="c-logo-dot" cx="50" cy="50" r="18.3" fill="#ed1c24"/></svg>';
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2000);
 }

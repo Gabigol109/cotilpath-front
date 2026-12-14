@@ -771,15 +771,13 @@ label>.inp,label>select{margin-top:.35rem}
   :root:not([data-theme="light"]) #c-intro{background:rgba(22,22,21,.94)}
 }
 :root[data-theme="dark"] #c-intro{background:rgba(22,22,21,.94)}
-#c-intro svg{width:9rem;height:9rem}
-.c-path{
-  fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;
-  stroke-dasharray:212;stroke-dashoffset:212;
-  animation:cDraw 1.15s ease-out .08s forwards;
+#c-intro svg{width:9rem;height:9rem;color:var(--ink);animation:cDraw .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cDraw{
+  from{opacity:0;transform:scale(.78) rotate(-14deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
 }
-@keyframes cDraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){
-  .c-path{animation:none;stroke-dashoffset:0}
+  #c-intro svg{animation:none}
   #c-intro{display:none}
   *{transition:none!important;animation:none!important}
 }

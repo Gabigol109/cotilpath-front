@@ -340,12 +340,12 @@ test('CSS usa o tema formal e só anima a entrada do C', () => {
   assert.equal(/gradient\(/.test(css), false, 'sem gradientes');
   const keyframes = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]);
   assert.deepEqual(keyframes, ['cDraw'], 'só a animação do C deve existir');
-  assert.match(css, /\.c-path\{[^}]*animation:cDraw/);
+  assert.match(css, /#c-intro svg\{[^}]*animation:cDraw/);
 
   for (const antigo of ['#grad-bar', '#toys', '#x-mascot', '.puff', '.feat-box', '.bl-blob', 'toyFloat']) {
     assert.equal(css.includes(antigo), false, 'resíduo visual antigo: ' + antigo);
   }
-  assert.equal(/transform:scale/.test(css), false, 'sem hovers com escala');
+  assert.equal(/:hover[^{]*\{[^}]*transform:scale/.test(css), false, 'sem hovers com escala');
 });
 
 test('app.js implementa tela cheia, aviso de ano e configurações', () => {
@@ -362,6 +362,17 @@ test('app.js implementa tela cheia, aviso de ano e configurações', () => {
   assert.match(app, /data-form="profile"/);
   assert.match(app, /CP\.updateProfile/);
   assert.match(app, /NAV\.concat\(\[\['config'/);
+  assert.match(app, /c-logo-ring/);
+  assert.match(app, /c-logo-dot/);
+  assert.match(app, /stroke-width="18"/);
+  assert.match(app, /rotate\(49\.5 50 50\)/);
+  const dash = app.match(/stroke-dasharray="([^"]+)"/)[1].split(/\s+/).map(Number);
+  assert.equal(dash.length, 12, 'anel com 6 segmentos e o vão do C');
+  const dashSum = dash.reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(dashSum - 2 * Math.PI * 39) < 0.05, 'padrão fecha a circunferência');
+  assert.ok(dash[11] > dash[1] * 8, 'abertura do C muito maior que as lacunas');
+  assert.match(app, /fill="#ed1c24"/);
+  assert.equal(app.includes('c-path'), false, 'animação antiga do C removida');
 
   for (const antigo of ['Fredoka', 'Bricolage', 'x-mascot', 'grad-bar', 'toys-on', 'confete']) {
     assert.equal(app.includes(antigo), false, 'resíduo antigo em app.js: ' + antigo);
