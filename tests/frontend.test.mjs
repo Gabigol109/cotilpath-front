@@ -393,6 +393,14 @@ test('menu lateral marca só a seção atual', () => {
   assert.match(app, /if \(v === 'dash'\) S\.sec = 'plano'/, 'Página de estudos abre o plano do dia');
 });
 
+test('contagem regressiva usa o artigo certo do vestibular', () => {
+  const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+  assert.match(app, /const ARTIGO = \{ ENEM: 'o', FUVEST: 'a', UNICAMP: 'a', UNESP: 'a' \}/);
+  assert.match(app, /Hoje é o dia \$\{comArtigoDe\(S\.exam\)\}/);
+  assert.match(app, /para \$\{comArtigo\(S\.exam\)\}/);
+  assert.match(app, /Até \$\{comArtigo\(S\.exam\)\}/);
+});
+
 test('home nao tem secao de planos pagos', () => {
   const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');

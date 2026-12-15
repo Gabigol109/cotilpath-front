@@ -16,6 +16,9 @@
    - todo conteúdo dinâmico passa por esc().
    ========================================================================= */
 const EXAMS = { ENEM: '2026-11-08', FUVEST: '2026-11-01', UNICAMP: '2027-10-24', UNESP: '2027-11-14' }; // datas de exemplo: ajuste
+const ARTIGO = { ENEM: 'o', FUVEST: 'a', UNICAMP: 'a', UNESP: 'a' };
+const comArtigo = (e) => `${ARTIGO[e] || 'o'} ${e}`;
+const comArtigoDe = (e) => `${ARTIGO[e] === 'a' ? 'da' : 'do'} ${e}`;
 const COURSES = ['Administração', 'Arquitetura', 'Ciência da Computação', 'Desenvolvimento de Sistemas', 'Direito', 'Engenharia Civil', 'Engenharia de Computação', 'Medicina', 'Psicologia', 'Outro'];
 
 const S = {
@@ -69,7 +72,7 @@ const days = (e) => {
 };
 const cd = () => {
   const n = days(S.exam);
-  return n === 0 ? `Hoje é o dia do ${S.exam}` : `Faltam ${n} dia${n === 1 ? '' : 's'} para o ${S.exam}`;
+  return n === 0 ? `Hoje é o dia ${comArtigoDe(S.exam)}` : `Faltam ${n} dia${n === 1 ? '' : 's'} para ${comArtigo(S.exam)}`;
 };
 
 const escH = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -221,7 +224,7 @@ function home() {
 
 function calcText() {
   const d = days(S.exam), t = d * S.simHours;
-  return `Até o ${S.exam}: <b>${t.toLocaleString('pt-BR')} h</b> de estudo, cerca de <b>${(t * 7).toLocaleString('pt-BR')}</b> questões em <b>${Math.max(1, Math.round(d / 7))}</b> semanas.`;
+  return `Até ${comArtigo(S.exam)}: <b>${t.toLocaleString('pt-BR')} h</b> de estudo, cerca de <b>${(t * 7).toLocaleString('pt-BR')}</b> questões em <b>${Math.max(1, Math.round(d / 7))}</b> semanas.`;
 }
 
 /* ============================ Rodapé ============================ */
