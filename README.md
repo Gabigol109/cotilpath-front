@@ -33,7 +33,7 @@ repositório **não contém e não pode conter segredos**.
 
 Home/marketing, login, cadastro (com ano do ensino médio), dashboard, plano do
 dia, Sistema de Provas (90 questões no total: 14 embutidas + 76 autorais,
-importação/exportação JSON, cronômetros, histórico, revisão, tela cheia e aviso
+importação/exportação JSON, cronômetros, histórico, revisão, prova isolada em tela cheia e aviso
 quando a questão é de um ano superior), aba Configurações do aluno, vestibulares,
 blog (conteúdo fictício), anotações rápidas, modo foco/Pomodoro, tema
 claro/escuro e drawer. A única animação de entrada é o traço do “C”.

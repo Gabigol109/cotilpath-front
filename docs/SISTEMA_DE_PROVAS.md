@@ -46,8 +46,10 @@ Também há o botão "Baixar modelo JSON" dentro do sistema.
   76 autorais em `js/questions.js` (16 do 1º ano, 30 do 2º e 30 do 3º).
 - O cronômetro pausa quando a aba fica oculta, quando o aluno sai da seção e durante as janelas de confirmação.
 - Atalhos: teclas A a E escolhem; Enter confirma/avança (modo "cada questão"); setas mudam de questão (modo "no fim").
-- A prova abre em tela cheia. Sair com `Esc` mostra um aviso e pausa o cronômetro
-  até o aluno voltar; a tela cheia só termina ao finalizar ou sair da prova.
+- A prova é isolada na tela inteira assim que começa: cabeçalho, menu de seções e
+  atalhos flutuantes ficam ocultos, mesmo quando o navegador nega a API de tela
+  cheia. Sair com `Esc` mostra um aviso e pausa o cronômetro até o aluno voltar;
+  o isolamento só termina ao finalizar ou sair da prova.
 - Quando a questão é de um ano à frente do ano informado pelo aluno, aparece um
   aviso acima do enunciado. O ano é salvo em Configurações e no MySQL.
 

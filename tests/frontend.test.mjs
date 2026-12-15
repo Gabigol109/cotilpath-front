@@ -342,6 +342,10 @@ test('CSS usa o tema formal e só anima a entrada do C', () => {
   assert.deepEqual(keyframes, ['cDraw'], 'só a animação do C deve existir');
   assert.match(css, /#c-intro svg\{[^}]*animation:cDraw/);
 
+  assert.match(css, /body\.pv-running #pv-root\{[^}]*position:fixed/, 'prova deve isolar a tela');
+  assert.match(css, /body\.pv-running #fo-fabs,body\.pv-running #fo-panel\{display:none\}/, 'atalhos escondidos durante a prova');
+  assert.match(css, /#fo-fabs \.btn\{[^}]*border-radius:50%/, 'atalhos voltam a ser botões redondos');
+
   for (const antigo of ['#grad-bar', '#toys', '#x-mascot', '.puff', '.feat-box', '.bl-blob', 'toyFloat']) {
     assert.equal(css.includes(antigo), false, 'resíduo visual antigo: ' + antigo);
   }
@@ -362,6 +366,10 @@ test('app.js implementa tela cheia, aviso de ano e configurações', () => {
   assert.match(app, /data-form="profile"/);
   assert.match(app, /CP\.updateProfile/);
   assert.match(app, /NAV\.concat\(\[\['config'/);
+  assert.match(app, /pvIsRunning/);
+  assert.match(app, /classList\.toggle\('pv-running'/);
+  assert.match(app, /fabN\.textContent = openN \? '✕' : '📝'/, 'Notas volta ao ícone anterior');
+  assert.match(app, /fabF\.textContent = openF \? '✕' : '🍅'/, 'Foco volta ao ícone anterior');
   assert.match(app, /c-logo-ring/);
   assert.match(app, /c-logo-dot/);
   assert.match(app, /stroke-width="18"/);

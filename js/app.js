@@ -366,6 +366,8 @@ function render() {
   if (S.view === 'blog' && !S.sim) S.view = 'home';
   const v = { home, login: () => auth(false), signup: () => auth(true), dash, vest, blog }[S.view]();
   $('#app').innerHTML = header() + drawer() + v + (['dash', 'vest', 'blog'].includes(S.view) ? '' : footer());
+  const running = S.view === 'dash' && S.sec === 'provas' && typeof window.pvIsRunning === 'function' && window.pvIsRunning();
+  document.body.classList.toggle('pv-running', !!running);
   if (S.view === 'dash' && prevView !== 'dash' && S.logged) cIntro();
   prevView = S.view;
   window.scrollTo(0, 0);
@@ -709,7 +711,8 @@ function radar(L) {
   }
   function refresh(o) {
     o = o || {}; const y = window.scrollY; render();
-    window.scrollTo(0, o.top ? 0 : y);
+    if (o.top) { window.scrollTo(0, 0); const pr = document.getElementById('pv-root'); if (pr) pr.scrollTop = 0; }
+    else window.scrollTo(0, y);
     const el = o.sel ? document.querySelector(o.sel) : null;
     if (el) el.focus({ preventScroll: true });
     if (o.fb) { const f = document.getElementById('pv-fb'); if (f) f.scrollIntoView({ block: 'nearest' }); }
@@ -914,6 +917,7 @@ function radar(L) {
   }
 
   window.pvView = function () { return P.view === 'run' && P.run ? runView() : P.view === 'result' && P.res ? resultView() : setupView(); };
+  window.pvIsRunning = function () { return P.view === 'run' && !!P.run; };
 
   /* ---------- Eventos ---------- */
   document.addEventListener('click', (e) => {
@@ -1185,8 +1189,8 @@ function blog() {
     fabN = mb('toggle-n'); fabF = mb('toggle-f');
   }
   function sync() {
-    fabN.textContent = openN ? '✕' : 'Notas'; fabN.setAttribute('aria-label', 'Anotações'); fabN.setAttribute('aria-expanded', openN);
-    fabF.textContent = openF ? '✕' : 'Foco'; fabF.setAttribute('aria-label', 'Modo foco'); fabF.setAttribute('aria-expanded', openF);
+    fabN.textContent = openN ? '✕' : '📝'; fabN.setAttribute('aria-label', 'Anotações'); fabN.setAttribute('aria-expanded', openN);
+    fabF.textContent = openF ? '✕' : '🍅'; fabF.setAttribute('aria-label', 'Modo foco'); fabF.setAttribute('aria-expanded', openF);
     panel.querySelector('#w-notes').style.display = openN ? '' : 'none';
     panel.querySelector('#w-focus').style.display = openF ? '' : 'none';
     panel.hidden = !(openN || openF);
