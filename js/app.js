@@ -393,11 +393,11 @@ function drawer() {
     ${it('go', 'data-v="home"', 'Início', S.view === 'home')}
     ${it('go', 'data-v="vest"', 'Vestibulares', S.view === 'vest')}
     ${S.sim ? it('go', 'data-v="blog"', 'Blog', S.view === 'blog') : ''}
-    ${S.logged ? `<p class="dr-label">Área do aluno</p>${it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash')}${it('sec', 'data-s="config"', 'Configurações', S.view === 'dash' && S.sec === 'config')}` : ''}
+    ${S.logged ? `<p class="dr-label">Área do aluno</p>${it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash' && S.sec !== 'config')}${it('sec', 'data-s="config"', 'Configurações', S.view === 'dash' && S.sec === 'config')}` : ''}
   </aside>`;
 }
 
-function go(v) { S.view = v; S.menu = false; S.drawer = false; render(); }
+function go(v) { if (v === 'dash') S.sec = 'plano'; S.view = v; S.menu = false; S.drawer = false; render(); }
 
 /* ============================ Eventos globais ============================ */
 document.addEventListener('click', (e) => {

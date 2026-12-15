@@ -387,6 +387,12 @@ test('app.js implementa tela cheia, aviso de ano e configurações', () => {
   }
 });
 
+test('menu lateral marca só a seção atual', () => {
+  const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+  assert.match(app, /S\.view === 'dash' && S\.sec !== 'config'/, 'Página de estudos não fica ativa junto com Configurações');
+  assert.match(app, /if \(v === 'dash'\) S\.sec = 'plano'/, 'Página de estudos abre o plano do dia');
+});
+
 test('home nao tem secao de planos pagos', () => {
   const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');
