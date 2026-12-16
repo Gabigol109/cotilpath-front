@@ -306,7 +306,10 @@ function dash() {
   return `<main class="dash">
     <div class="wrap">
       <div class="card dash-top"><strong>${cd()}</strong><span class="muted">${D ? `${PROF.find((p) => p.k === D.k).c} · ${D.streak} dias seguidos` : `Olá${S.user ? ', ' + escH(String(S.user.nome).split(' ')[0]) : ''}. Vamos ao plano de hoje${S.course ? ' · ' + escH(S.course) : ''}.`}</span></div>
-      <section class="dash-content">${body}</section>
+      <div class="dash-body-grid">
+        ${sideNav()}
+        <section class="dash-content">${body}</section>
+      </div>
     </div>
   </main>`;
 }
@@ -359,7 +362,7 @@ function render() {
   if (S.view === 'dash' && !S.logged) S.view = 'login';
   if (S.view === 'blog' && !S.sim) S.view = 'home';
   const v = { home, login: () => auth(false), signup: () => auth(true), dash, vest, blog }[S.view]();
-  $('#app').innerHTML = header() + drawer() + `<div class="app-shell">${sideNav()}<div class="app-main">${v}</div></div>` + (['dash', 'vest', 'blog'].includes(S.view) ? '' : footer());
+  $('#app').innerHTML = header() + drawer() + v + (['dash', 'vest', 'blog'].includes(S.view) ? '' : footer());
   const running = S.view === 'dash' && S.sec === 'provas' && typeof window.pvIsRunning === 'function' && window.pvIsRunning();
   document.body.classList.toggle('pv-running', !!running);
   if (S.view === 'dash' && prevView !== 'dash' && S.logged) cIntro();
@@ -387,7 +390,7 @@ function drawer() {
     ${it('go', 'data-v="home"', 'Início', S.view === 'home')}
     ${it('go', 'data-v="vest"', 'Vestibulares', S.view === 'vest')}
     ${S.sim ? it('go', 'data-v="blog"', 'Blog', S.view === 'blog') : ''}
-    ${S.logged ? it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash' && S.sec !== 'config') : ''}
+    ${S.logged ? `<p class="dr-label">Área do aluno</p>${it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash' && S.sec !== 'config')}${it('sec', 'data-s="config"', 'Configurações', S.view === 'dash' && S.sec === 'config')}` : ''}
   </aside>`;
 }
 

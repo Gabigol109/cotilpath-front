@@ -420,6 +420,7 @@ label>.inp,label>select{margin-top:.35rem}
 
 /* ---------- Área do aluno ---------- */
 .dash{padding:1.5rem 0 3rem;min-height:70vh}
+.dash-body-grid{display:grid;gap:1.1rem;align-items:start}
 .dash-top{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.2rem;
   padding:.85rem 1.1rem;margin-bottom:1.1rem;
@@ -427,16 +428,6 @@ label>.inp,label>select{margin-top:.35rem}
 }
 .dash-top strong{font-size:.95rem;font-weight:600}
 .dash-top .muted{font-size:.86rem}
-/* Navegação lateral em todas as páginas */
-.app-shell{
-  display:grid;grid-template-columns:minmax(0,1fr);align-items:start;
-  width:100%;max-width:calc(72rem + 15.5rem + 1.4rem + 3rem);
-  margin:0 auto;padding:0 1.5rem;
-}
-.app-main{min-width:0}
-.app-shell .wrap{max-width:none;padding-left:0;padding-right:0}
-.app-shell .sec{padding-left:0;padding-right:0}
-.app-shell .auth-wrap{padding-left:0;padding-right:0}
 .dash-nav{
   display:flex;gap:.35rem;overflow-x:auto;
   margin:0 -1.5rem;padding:.7rem 1.5rem;
@@ -454,9 +445,9 @@ label>.inp,label>select{margin-top:.35rem}
   color:var(--ink);font-weight:600;
 }
 @media (min-width:46rem){
-  .app-shell{grid-template-columns:15.5rem minmax(0,1fr);column-gap:1.4rem}
+  .dash-body-grid{grid-template-columns:15.5rem minmax(0,1fr);column-gap:1.4rem}
   .dash-nav{
-    display:grid;gap:.2rem;overflow:visible;margin:1.2rem 0 0;padding:.6rem;
+    display:grid;gap:.2rem;overflow:visible;margin:0;padding:.6rem;
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
     position:sticky;top:6.4rem;
   }

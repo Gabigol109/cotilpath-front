@@ -390,7 +390,7 @@ test('app.js implementa tela cheia, aviso de ano e configurações', () => {
   }
 });
 
-test('menu lateral aparece em todas as páginas sem Área do aluno e Configurações', () => {
+test('menu lateral fica só na Área do aluno, sem Área do aluno e Configurações', () => {
   const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'css', 'app.css'), 'utf8');
 
@@ -398,21 +398,25 @@ test('menu lateral aparece em todas as páginas sem Área do aluno e Configuraç
   assert.match(sideNav, /NAV\.map\(\(n\) => `<button data-act="sec"/);
   assert.equal(sideNav.includes('Área do aluno'), false, 'sidebar não deve exibir Área do aluno');
   assert.equal(sideNav.includes('Configurações'), false, 'sidebar não deve exibir Configurações');
-  assert.match(sideNav, /S\.view === 'dash' && S\.sec === n\[0\]/, 'só marca a seção ativa no painel do aluno');
+  assert.match(sideNav, /S\.sec === n\[0\]/, 'só marca a seção ativa no painel do aluno');
 
-  assert.match(app, /<div class="app-shell">\$\{sideNav\(\)\}<div class="app-main">\$\{v\}<\/div><\/div>/, 'sidebar global envolve todas as telas');
+  assert.equal((app.match(/\$\{sideNav\(\)\}/g) || []).length, 1, 'sidebar renderizada uma única vez');
+  const dash = app.match(/function dash\(\) \{[\s\S]*?\n\}/)[0];
+  assert.match(dash, /\$\{sideNav\(\)\}/, 'sidebar fica dentro da Área do aluno');
+  assert.equal(app.includes('app-shell'), false, 'sem sidebar global nas páginas públicas');
+  assert.match(app, /\$\('#app'\)\.innerHTML = header\(\) \+ drawer\(\) \+ v \+/, 'home e demais páginas voltam ao layout sem sidebar');
   assert.equal(app.includes('dash-mobile-nav'), false, 'sidebar não é trocada por seletor no celular');
   assert.equal(app.includes('data-act="secpick"'), false);
   assert.match(app, /if \(a === 'sec'\) \{[\s\S]*?if \(!S\.logged\) \{ go\('login'\); return; \}[\s\S]*?S\.view = 'dash'/, 'item lateral abre a seção no painel ou pede login');
   assert.match(app, /else if \(v === 'dash'\) S\.sec = 'plano'/, 'Página de estudos abre o plano do dia');
 
   const drawer = app.match(/function drawer\(\) \{[\s\S]*?\n\}/)[0];
-  assert.equal(drawer.includes('Área do aluno'), false, 'gaveta sem o item Área do aluno');
-  assert.equal(drawer.includes('Configurações'), false, 'gaveta sem o item Configurações');
+  assert.match(drawer, /Área do aluno/, 'gaveta com o botão de 3 linhas restaurada');
+  assert.match(drawer, /data-s="config"', 'Configurações'/, 'gaveta restaurada com Configurações');
 
   assert.equal(css.includes('.dash-nav{display:none}'), false, 'sidebar não some em telas menores');
   assert.match(css, /\.dash-nav\{[\s\S]*?display:flex/, 'sidebar visível em telas pequenas');
-  assert.match(css, /@media \(min-width:46rem\)\{[\s\S]*?\.dash-nav\{[\s\S]*?display:grid/, 'sidebar vira coluna lateral a partir de 46rem');
+  assert.match(css, /@media \(min-width:46rem\)\{[\s\S]*?\.dash-body-grid\{grid-template-columns:15\.5rem minmax\(0,1fr\)/, 'sidebar vira coluna lateral na Área do aluno');
 });
 
 test('contagem regressiva usa o artigo certo do vestibular', () => {
