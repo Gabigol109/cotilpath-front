@@ -85,7 +85,7 @@ function header() {
       ${S.menu ? `<div class="menu-pop card" role="menu">
         <p class="menu-name">${escH(S.user && S.user.nome ? S.user.nome : 'Aluno')}<small>${escH(S.user && S.user.email ? S.user.email : '')}</small></p>
         <button data-act="go" data-v="dash" role="menuitem">Página de estudos</button>
-        <button data-act="sec" data-s="config" role="menuitem">Configurações</button>
+        <button data-act="go" data-v="config" role="menuitem">Configurações</button>
         ${S.sim ? `<button data-act="go" data-v="vest" role="menuitem">Vestibulares</button><button data-act="go" data-v="blog" role="menuitem">Blog</button>` : ''}
         <button data-act="logout" role="menuitem">Sair</button>
       </div>` : ''}</div>`
@@ -283,8 +283,8 @@ function vest() {
 }
 
 /* ============================ Área do aluno ============================ */
-function navItems() {
-  return S.logged ? NAV.concat([['config', 'Configurações']]) : NAV;
+function sideNav() {
+  return `<aside class="dash-nav" aria-label="Seções de estudo">${NAV.map((n) => `<button data-act="sec" data-s="${n[0]}" class="side ${S.view === 'dash' && S.sec === n[0] ? 'on' : ''}"${S.view === 'dash' && S.sec === n[0] ? ' aria-current="page"' : ''}>${n[1]}</button>`).join('')}</aside>`;
 }
 
 function dash() {
@@ -306,16 +306,7 @@ function dash() {
   return `<main class="dash">
     <div class="wrap">
       <div class="card dash-top"><strong>${cd()}</strong><span class="muted">${D ? `${PROF.find((p) => p.k === D.k).c} · ${D.streak} dias seguidos` : `Olá${S.user ? ', ' + escH(String(S.user.nome).split(' ')[0]) : ''}. Vamos ao plano de hoje${S.course ? ' · ' + escH(S.course) : ''}.`}</span></div>
-      <div class="dash-body-grid">
-        <div class="dash-mobile-nav">
-          <label for="dash-sec">Seção de estudo</label>
-          <select id="dash-sec" class="inp" data-act="secpick">
-            ${navItems().map((n) => `<option value="${n[0]}" ${S.sec === n[0] ? 'selected' : ''}>${n[1]}</option>`).join('')}
-          </select>
-        </div>
-        <nav class="dash-nav" aria-label="Seções de estudo">${navItems().map((n) => `<button data-act="sec" data-s="${n[0]}" class="side ${S.sec === n[0] ? 'on' : ''}">${n[1]}</button>`).join('')}</nav>
-        <section class="dash-content">${body}</section>
-      </div>
+      <section class="dash-content">${body}</section>
     </div>
   </main>`;
 }
@@ -368,7 +359,7 @@ function render() {
   if (S.view === 'dash' && !S.logged) S.view = 'login';
   if (S.view === 'blog' && !S.sim) S.view = 'home';
   const v = { home, login: () => auth(false), signup: () => auth(true), dash, vest, blog }[S.view]();
-  $('#app').innerHTML = header() + drawer() + v + (['dash', 'vest', 'blog'].includes(S.view) ? '' : footer());
+  $('#app').innerHTML = header() + drawer() + `<div class="app-shell">${sideNav()}<div class="app-main">${v}</div></div>` + (['dash', 'vest', 'blog'].includes(S.view) ? '' : footer());
   const running = S.view === 'dash' && S.sec === 'provas' && typeof window.pvIsRunning === 'function' && window.pvIsRunning();
   document.body.classList.toggle('pv-running', !!running);
   if (S.view === 'dash' && prevView !== 'dash' && S.logged) cIntro();
@@ -396,11 +387,18 @@ function drawer() {
     ${it('go', 'data-v="home"', 'Início', S.view === 'home')}
     ${it('go', 'data-v="vest"', 'Vestibulares', S.view === 'vest')}
     ${S.sim ? it('go', 'data-v="blog"', 'Blog', S.view === 'blog') : ''}
-    ${S.logged ? `<p class="dr-label">Área do aluno</p>${it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash' && S.sec !== 'config')}${it('sec', 'data-s="config"', 'Configurações', S.view === 'dash' && S.sec === 'config')}` : ''}
+    ${S.logged ? it('go', 'data-v="dash"', 'Página de estudos', S.view === 'dash' && S.sec !== 'config') : ''}
   </aside>`;
 }
 
-function go(v) { if (v === 'dash') S.sec = 'plano'; S.view = v; S.menu = false; S.drawer = false; render(); }
+function go(v) {
+  if (v === 'config') {
+    if (!S.logged) v = 'login';
+    else { S.sec = 'config'; v = 'dash'; }
+  } else if (v === 'dash') S.sec = 'plano';
+  S.view = v; S.menu = false; S.drawer = false; S.setMsg = null;
+  render();
+}
 
 /* ============================ Eventos globais ============================ */
 document.addEventListener('click', (e) => {
@@ -411,7 +409,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'menu') { S.menu = !S.menu; const y = scrollY; render(); scrollTo(0, y); }
   else if (a === 'logout') doLogout();
   else if (a === 'feat') { S.feat = +b.dataset.i; const y = scrollY; render(); scrollTo(0, y); }
-  else if (a === 'sec') { S.sec = b.dataset.s; S.setMsg = null; render(); }
+  else if (a === 'sec') {
+    S.setMsg = null;
+    if (!S.logged) { go('login'); return; }
+    S.sec = b.dataset.s; S.view = 'dash'; S.menu = false; S.drawer = false; render();
+  }
   else if (a === 'task') { const t = (S.D || S).tasks[+b.dataset.i]; t.d = !t.d; render(); }
   else if (a === 'theme') { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; }
   else if (a === 'drawer') { S.drawer = !S.drawer; S.menu = false; const y = scrollY; render(); scrollTo(0, y); }
@@ -431,15 +433,6 @@ document.addEventListener('input', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && S.drawer) { S.drawer = false; render(); }
 });
-document.addEventListener('change', (e) => {
-  const t = e.target;
-  if (t && t.dataset && t.dataset.act === 'secpick') {
-    S.sec = t.value;
-    S.setMsg = null;
-    render();
-  }
-});
-
 /* ============================ Sessão ============================ */
 const API = String(window.COTILPATH_API || '').replace(/\/+$/, '');
 const CP = window.CotilPathApi;
